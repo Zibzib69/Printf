@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printft.h"
+#include "printf.h"
 #include <stdarg.h>
 #include <unistd.h>
 
@@ -19,20 +19,43 @@ static int	args(char type, va_list *ap)
 	int	count;
 
 	count = 0;
-	if (count == '%' && count + 1 == 's')
+	if (type == 's')
 		ft_putstr(va_arg(*ap, char *));
-	else if (count == '%' && (count + 1 == 'd' || count + 1 == 'i'))
+	else if (type == 'd' || type == 'i')
 		ft_putnbr(va_arg(*ap, int));
-	else if (count == '%' && count + 1 == 'c')
+	else if (type == 'c')
 		ft_putchar(type);
-	else if (count == '%' && count + 1 == 'p')
-		
+	else if (type == 'p')
+		ft_putptr(va_arg(*ap, char *), "0123456789abcdef");
+	else if (type == 'u')
+		ft_putnbr(va_arg(*ap, int));
+	else if (type == 'x')
+		ft_putnbrhex(va_arg(*ap, int), "0123456789abcdef");
+	else if (type == 'X')
+		ft_putnbrhex(va_arg(*ap, int), "0123456789ABCDEF");
+	else if (type == '%')
+		ft_putchar('%');
 	return (count);
 }
 
-static int	checkarg(char c)
+static int	checkarg(char *str)
 {
-	return (c);
+	size_t	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '%')
+		{
+			checkarg(&str[i + 1]);
+			i++;
+			i++;
+		}
+		else
+			write(1, &str[i], 1);
+		i++;
+	}
+	return (str);
 }
 
 int	ft_printf(const char *s, ...)
@@ -41,23 +64,7 @@ int	ft_printf(const char *s, ...)
 	va_list	ap;
 
 	va_start(ap, s);
-	i = 0;
-	while (s[i])
-	{
-		if (s[i] == '%' && s[i + 1] == 's')
-		{
-			ft_putstr(va_arg(ap, char *));
-			i++;
-		}
-		if (s[i] == '%' && (s[i + 1] == 'd' || s[i + 1] == 'i'))
-		{
-			ft_putnbr(va_arg(ap, int));
-			i++;
-		}
-		else
-			ft_putchar(s[i]);
-		i++;
-	}
+	
 	va_end(ap);
 	return (0);
 }

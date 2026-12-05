@@ -10,14 +10,17 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PRTINF_H
-# define PRTINF_H
+#ifndef PRITINF_H
+# define PRITINF_H
 
-
-int	ft_atoi(const char *n);
-int	ft_isdigit(int c);
+# include <stddef.h>
+int		ft_atoi(const char *n);
+int		ft_isdigit(int c);
 void	ft_putchar(char c);
-void	ft_putnbr(int n);
+void	ft_putnbrhex(unsigned long n, char *base);
 void	ft_putstr(char *s);
+size_t	ft_strlen(const char *s);
+void	ft_putnbr(long long int n);
+void	ft_putptr(unsigned long n, char *base);
 
 #endif // PRINTF_H

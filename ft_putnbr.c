@@ -10,35 +10,43 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printft.h"
+#include "printf.h"
 #include <stddef.h>
 
-void	ft_putnbr(int n)
+void	ft_putnbr(long long int n)
 {
-	long int	nd;
-
-	nd = n;
-	if (nd < 0)
+	if (n < 0)
 	{
 		ft_putchar('-');
-		nd = nd * -1;
+		n = n * -1;
 	}
-	if (nd > 9)
-		ft_putnbr(nd / 10);
-	ft_putchar((nd % 10 + 48));
+	if (n > 9)
+		ft_putnbr(n / 10);
+	ft_putchar((n % 10 + 48));
 }
 
-void	ft_putnbrhex(unsigned long n)
+void	ft_putptr(unsigned long n, char *base)
 {
-	char	*base;
+	const size_t	base_len = ft_strlen(base);
 
-	base = "0123456789ABCDEF";
-	if (n >= 16)
-		ft_putnbrhex(n / 16);
-	ft_putchar(base[n % 16]);
+	if (n == 0)
+		return (ft_putstr("NILL"));
+	if (n >= base_len)
+		ft_putnbrhex(n / base_len, base);
+	ft_putchar(base[n % base_len]);
 }
-int	main(void)
+
+void	ft_putnbrhex(unsigned long n, char *base)
 {
-	ft_putnbrhex(190);
-	return (0);
+	const size_t	base_len = ft_strlen(base);
+
+	if (n >= base_len)
+		ft_putnbrhex(n / base_len, base);
+	ft_putchar(base[n % base_len]);
 }
+
+// int	main(void)
+// {
+// 	ft_putnbrhex(190);
+// 	return (0);
+// }
