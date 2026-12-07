@@ -11,9 +11,7 @@
 # **************************************************************************** #
 
 # Libc
-SRCS = \
-ft_printf.c ft_function.c ft_putchar.c
-
+SRCS = ft_printf.c ft_function.c ft_putchar.c
 
 OBJS = $(SRCS:.c=.o)
 NAME = libftprintf.a
