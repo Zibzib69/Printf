@@ -34,13 +34,11 @@ size_t	ft_strlen(const char *s)
 size_t	ft_putstr(char *s)
 {
 	size_t	size;
-	ssize_t	written_size;
 
 	if (s == NULL)
 		return (write(1, "(null)", 6));
 	size = ft_strlen(s);
-	written_size = write(1, s, size);
-	if (written_size != (ssize_t)size)
+	if (write(1, s, size) != (ssize_t)size)
 		return (-1);
-	return (written_size);
+	return (size);
 }
