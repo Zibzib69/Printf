@@ -10,9 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "ft_printf.h"
 
-size_t	ft_putchar(char c)
+int	ft_putchar(char c)
 {
 	if (write(1, &c, 1) != 1)
 		return (-1);
@@ -31,7 +31,7 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-size_t	ft_putstr(char *s)
+int	ft_putstr(char *s)
 {
 	size_t	size;
 

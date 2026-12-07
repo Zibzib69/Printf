@@ -16,13 +16,13 @@
 # include <stddef.h>
 # include <unistd.h>
 
-size_t	ft_putchar(char c);
-size_t	ft_putnbrhex(size_t n, char *base);
-size_t	ft_putstr(char *s);
+int		ft_putchar(char c);
+int		ft_putnbrhex(size_t n, char *base);
+int		ft_putstr(char *s);
 size_t	ft_strlen(const char *s);
-size_t	ft_putnbr(long long int n);
-size_t	ft_putptr(size_t n, char *base);
+int		ft_putnbr(long long int n);
+int		ft_putptr(size_t n, char *base);
 int		ft_printf(const char *s, ...);
-size_t	ft_unsignedputnbr(unsigned int n);
+int		ft_unsignedputnbr(unsigned int n);
 
 #endif // PRINTF_H

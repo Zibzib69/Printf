@@ -15,7 +15,7 @@
 
 static ssize_t	args(char type, va_list *ap)
 {
-	int	count;
+	ssize_t	count;
 
 	count = 0;
 	if (type == 's')
@@ -25,9 +25,9 @@ static ssize_t	args(char type, va_list *ap)
 	else if (type == 'c')
 		count = ft_putchar((char)va_arg(*ap, int));
 	else if (type == 'p')
-		count = ft_putptr(va_arg(*ap, unsigned long), "0123456789abcdef");
+		count = ft_putptr(va_arg(*ap, size_t), "0123456789abcdef");
 	else if (type == 'u')
-		count = ft_unsignedputnbr(va_arg(*ap, int));
+		count = ft_unsignedputnbr(va_arg(*ap, unsigned int));
 	else if (type == 'x')
 		count = ft_putnbrhex(va_arg(*ap, unsigned int), "0123456789abcdef");
 	else if (type == 'X')
@@ -47,10 +47,10 @@ static int	checkarg(const char *str, va_list *ap)
 	totalcount = 0;
 	while (str[i])
 	{
-		if (str[i] == '%')
+		if (str[i] == '%' && str[i + 1] != '\0')
 		{
 			ret = args(str[i + 1], ap);
-			if (ret == -1)
+			if (ret < 0)
 				return (-1);
 			totalcount += ret;
 			i++;
@@ -79,9 +79,11 @@ int	ft_printf(const char *s, ...)
 	return (printlen);
 }
 
+// #include <stdio.h>
+// #include <limits.h>
 // int	main(void)
 // {
-// 	printf(NULL);
-// 	ft_printf(NULL);
+// 	// printf("aaa %d %i %u\n", INT_MIN, 42, UINT_MAX);
+// 	ft_printf("abc%");
 // 	return (0);
 // }
