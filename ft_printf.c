@@ -12,6 +12,7 @@
 
 #include "ft_printf.h"
 #include <stdarg.h>
+#include <unistd.h>
 
 static ssize_t	args(char type, va_list *ap)
 {
@@ -27,17 +28,17 @@ static ssize_t	args(char type, va_list *ap)
 	else if (type == 'p')
 		count = ft_putptr(va_arg(*ap, size_t), "0123456789abcdef");
 	else if (type == 'u')
-		count = ft_unsignedputnbr(va_arg(*ap, unsigned int));
+		count = ft_unsigned_putnbr(va_arg(*ap, unsigned int));
 	else if (type == 'x')
-		count = ft_putnbrhex(va_arg(*ap, unsigned int), "0123456789abcdef");
+		count = ft_putnbr_hex(va_arg(*ap, unsigned int), "0123456789abcdef");
 	else if (type == 'X')
-		count = ft_putnbrhex(va_arg(*ap, unsigned int), "0123456789ABCDEF");
+		count = ft_putnbr_hex(va_arg(*ap, unsigned int), "0123456789ABCDEF");
 	else if (type == '%')
 		count = ft_putchar('%');
 	return (count);
 }
 
-static int	checkarg(const char *str, va_list *ap)
+static int	check_arg(const char *str, va_list *ap)
 {
 	size_t	i;
 	size_t	totalcount;
@@ -69,21 +70,21 @@ static int	checkarg(const char *str, va_list *ap)
 int	ft_printf(const char *s, ...)
 {
 	va_list	ap;
-	int		printlen;
+	int		print_len;
 
-	if (s == NULL)
-		return (-1);
 	va_start(ap, s);
-	printlen = checkarg(s, &ap);
+	print_len = check_arg(s, &ap);
 	va_end(ap);
-	return (printlen);
+	return (print_len);
 }
 
-// #include <stdio.h>
 // #include <limits.h>
+// #include <stdio.h>
+// #include <string.h>
+
 // int	main(void)
 // {
 // 	// printf("aaa %d %i %u\n", INT_MIN, 42, UINT_MAX);
-// 	ft_printf("abc%");
+// 	printf(NULL);
 // 	return (0);
 // }

@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+#include <unistd.h>
 
 int	ft_putnbr(long long int n)
 {
@@ -39,7 +40,7 @@ int	ft_putnbr(long long int n)
 	return (count);
 }
 
-int	ft_unsignedputnbr(unsigned int n)
+int	ft_unsigned_putnbr(unsigned int n)
 {
 	int	count;
 	int	check;
@@ -47,7 +48,7 @@ int	ft_unsignedputnbr(unsigned int n)
 	count = 0;
 	if (n > 9)
 	{
-		check = ft_unsignedputnbr(n / 10);
+		check = ft_unsigned_putnbr(n / 10);
 		if (check < 0)
 			return (-1);
 		count += check;
@@ -72,7 +73,7 @@ int	ft_putptr(size_t n, char *base)
 		return (-1);
 	if (n >= base_len)
 	{
-		check = ft_putnbrhex(n / base_len, base);
+		check = ft_putnbr_hex(n / base_len, base);
 		if (check < 0)
 			return (-1);
 		count += check;
@@ -84,7 +85,7 @@ int	ft_putptr(size_t n, char *base)
 	return (count);
 }
 
-int	ft_putnbrhex(size_t n, char *base)
+int	ft_putnbr_hex(size_t n, char *base)
 {
 	const size_t	base_len = ft_strlen(base);
 	int				count;
@@ -93,7 +94,7 @@ int	ft_putnbrhex(size_t n, char *base)
 	count = 0;
 	if (n >= base_len)
 	{
-		check = ft_putnbrhex(n / base_len, base);
+		check = ft_putnbr_hex(n / base_len, base);
 		if (check < 0)
 			return (-1);
 		count += check;

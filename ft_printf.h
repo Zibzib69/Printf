@@ -14,15 +14,15 @@
 # define FT_PRINTF_H
 
 # include <stddef.h>
-# include <unistd.h>
 
 int		ft_putchar(char c);
-int		ft_putnbrhex(size_t n, char *base);
+int		ft_putnbr_hex(size_t n, char *base);
 int		ft_putstr(char *s);
 size_t	ft_strlen(const char *s);
 int		ft_putnbr(long long int n);
 int		ft_putptr(size_t n, char *base);
-int		ft_printf(const char *s, ...);
-int		ft_unsignedputnbr(unsigned int n);
+int		ft_unsigned_putnbr(unsigned int n);
+
+int		ft_printf(const char *s, ...); //__attribute__ ((format (printf, 1, 2)))
 
 #endif // PRINTF_H
