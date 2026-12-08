@@ -72,6 +72,8 @@ int	ft_printf(const char *s, ...)
 	va_list	ap;
 	int		print_len;
 
+	if (s == NULL)
+		return (-1);
 	va_start(ap, s);
 	print_len = check_arg(s, &ap);
 	va_end(ap);
